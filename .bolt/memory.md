@@ -4,7 +4,7 @@
 
 - Single-page promotional landing site for Counter-Strike 2, aimed at CS2 fans/gamers.
 - Sections: hero, game modes, maps, weapons.
-- User expects a fully self-contained deliverable that works standalone and when deployed via GitHub Pages.
+- Deliverable must work standalone and when deployed via GitHub Pages.
 
 ## Brand personality & voice
 
@@ -20,14 +20,14 @@
 
 - Stack: Vite + React 18, TypeScript, Tailwind CSS; `@/` path alias for imports.
 - framer-motion pinned to a React 18–compatible version (v15+ targets React 19).
-- Build inlines all JS/CSS/fonts/images into a **single self-contained HTML file** — avoids blank screens when HTML is opened directly and makes paths safe on GitHub Pages (relative paths work in any subdirectory).
-- CI deploy via GitHub Actions workflow: on push to `main`, runs `npm ci`, type-check, lint, build on Node 20, publishes to GitHub Pages.
+- Build inlines all JS/CSS/fonts/images into a **single self-contained HTML file** — avoids blank screens when HTML is opened directly and makes relative paths safe on GitHub Pages in any subdirectory.
 - No external asset URLs; favicon is inline to prevent 404s.
-- Avoid installing extra UI/icon packages (see `.bolt/prompt` for global instructions).
+- GitHub Actions deploy workflow **must live at `.github/workflows/deploy.yml` in the repo root** — a copy under `.bolt/.github/...` is ignored by GitHub (root cause of "no Pages link" issue; now fixed by adding the workflow in the correct location). Workflow triggers on `main`/`master`, runs install, type-check, lint, build, publishes via Pages.
+- Avoid installing extra UI/icon packages (global instructions in `.bolt/prompt` apply).
 
 ## Open questions & assumptions
 
-- User must set Pages source to "GitHub Actions" in repo settings; first publish takes a few minutes. Await confirmation the site is live at `username.github.io/repo-name`.
-- Assume single-file inline build remains the desired format for both standalone use and GitHub Pages; confirm if a normal multi-asset hosted deployment is preferred later.
-- Earlier "import" blank screen was diagnosed as the standalone-file issue, not a code bug; verified via type-check, lint, build, and a Node-side render test.
+- User needs to push the updated project; then verify the `Deploy to GitHub Pages` run succeeds in the Actions tab and the site URL appears in Settings → Pages. Await confirmation it's live at `username.github.io/repo-name`.
+- Assume single-file inline build remains desired for both standalone use and GitHub Pages; confirm if a normal multi-asset deployment is preferred later.
+- Earlier "blank screen" issue was the standalone-file problem, not a code bug; verified via type-check, lint, build, and a Node-side render test.
 - No authentication or secure storage involved in this project.
